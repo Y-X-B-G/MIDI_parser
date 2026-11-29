@@ -15,7 +15,7 @@ void channelMsgHandler(std::ifstream& file) {
 		return;
 	}
 	switch (currentByte & 0xF0) {
-	case (80 & 0xF0):
+	case (noteOff):
 		// code block
 		break;
 	default:
