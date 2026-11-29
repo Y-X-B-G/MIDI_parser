@@ -2,7 +2,7 @@
 #include "event.hpp"
 #include <iostream>
 
-void channelMsgHandler(std::ifstream& file) {
+void channelMsgHandler(std::ifstream& file, uint8_t statusByte) {
 	/*
 	@params
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
@@ -12,26 +12,25 @@ void channelMsgHandler(std::ifstream& file) {
 
 	if (currentByte < 0x80) {
 		std::cout << "Running Status Detected." << std::endl;
+		// handler called will need to be passed statusByte NOT currentByte
 		return;
 	}
 	switch (currentByte & 0xF0) {
-	case (noteOff):
-		break;
-	case (noteOn):
-		break;
-	case (polyKeyPressure):
-		break;
-	case (controlChange):
-		break;
-	case (programChange):
-		break;
-	case (channelPressure):
-		break;
-	case (pitchBend):
-		break;
-	case (metaEvent):
-		break;
-	default:
-		// code block
+		case (noteOff):
+			break;
+		case (noteOn):
+			break;
+		case (polyKeyPressure):
+			break;
+		case (controlChange):
+			break;
+		case (programChange):
+			break;
+		case (channelPressure):
+			break;
+		case (pitchBend):
+			break;
+		case (metaEvent):
+			break;
 	}
 }
