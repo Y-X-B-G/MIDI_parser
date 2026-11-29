@@ -15,6 +15,11 @@ void channelMsgHandler(std::ifstream& file, uint8_t statusByte) {
 		// handler called will need to be passed statusByte NOT currentByte
 		return;
 	}
+	if (currentByte >= 0xF0) {
+		std::cout << "Meta event or SysEx." << std::endl;
+		// FF -> meta, F0 or F7 -> SysEx, ignore message?
+		return;
+	}
 	switch (currentByte & 0xF0) {
 		case (noteOff):
 			break;
@@ -29,8 +34,6 @@ void channelMsgHandler(std::ifstream& file, uint8_t statusByte) {
 		case (channelPressure):
 			break;
 		case (pitchBend):
-			break;
-		case (metaEvent):
 			break;
 	}
 }
