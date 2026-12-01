@@ -285,4 +285,4 @@ static const std::string instrument[] = {
     "Gunshot"
 };
 
-void channelMsgHandler(std::ifstream& file, uint8_t statusByte);
+void channelMsgHandler(std::ifstream& file, uint8_t &statusByte);

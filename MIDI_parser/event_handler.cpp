@@ -2,7 +2,7 @@
 #include "event.hpp"
 #include <iostream>
 
-void channelMsgHandler(std::ifstream& file, uint8_t statusByte) {
+void channelMsgHandler(std::ifstream& file, uint8_t &statusByte) {
 	/*
 	@params
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
@@ -15,6 +15,9 @@ void channelMsgHandler(std::ifstream& file, uint8_t statusByte) {
 		// handler called will need to be passed statusByte NOT currentByte
 		return;
 	}
+
+	statusByte = currentByte;
+
 	if (currentByte >= 0xF0) {
 		std::cout << "Meta event or SysEx." << std::endl;
 		// FF -> meta, F0 or F7 -> SysEx, ignore message?

@@ -129,6 +129,7 @@
   <ItemGroup>
     <ClCompile Include="event_handler.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="midi_chunk.cpp" />
     <ClCompile Include="tick_handler.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
