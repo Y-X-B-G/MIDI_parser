@@ -1,5 +1,6 @@
 
 #include "event.hpp"
+#include "handler.hpp"
 #include <iostream>
 
 void channelMsgHandler(std::ifstream& file, uint8_t &statusByte) {
@@ -39,4 +40,12 @@ void channelMsgHandler(std::ifstream& file, uint8_t &statusByte) {
 		case (pitchBend):
 			break;
 	}
+}
+
+void eventNoteOn(MidiChunk &var_name) {
+
+}
+
+void eventNoteOff() {
+
 }
