@@ -27,7 +27,7 @@ void channelMsgHandler(std::ifstream& file, uint8_t &statusByte) {
 	switch (currentByte & 0xF0) {
 		case (static_cast<int>(channelMessage::noteOff)):
 			break;
-		case (static_cast<int>(channelMessage::noteOn))x`:
+		case (static_cast<int>(channelMessage::noteOn)):
 			break;
 		case (static_cast<int>(channelMessage::polyKeyPressure)):
 			break;
@@ -42,8 +42,10 @@ void channelMsgHandler(std::ifstream& file, uint8_t &statusByte) {
 	}
 }
 
-void eventNoteOn(MidiChunk &var_name) {
-
+void eventNoteOn(std::ifstream& file, MidiChunk &var_name) {
+	// var_name.setTicks()
+	// var_name.setBytes()
+	// var_name.setChanMsg()
 }
 
 void eventNoteOff() {
