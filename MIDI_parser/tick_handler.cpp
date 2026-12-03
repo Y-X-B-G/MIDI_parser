@@ -10,12 +10,10 @@
 	uint8_t currentByte;
 	do {
 		file.read(reinterpret_cast<char*>(&currentByte), sizeof(currentByte));
-		ticks.bytesRead += sizeof(currentByte);
-		ticks.ticks <<= 7;
-		ticks.ticks += static_cast<int>(0b0111'1111 & currentByte);
+		chunk.addBytes(sizeof(currentByte));
+		chunk.shiftTicks();
+		chunk.addTicks(static_cast<int>(0b0111'1111 & currentByte));
 	} while (currentByte & 0b1000'0000);
-
-	return ticks; //Consider passing in a reference this causes a copy to be made
 }
 
 [[nodiscard]] bool tickTranslate(const int rawData, int &tick) {

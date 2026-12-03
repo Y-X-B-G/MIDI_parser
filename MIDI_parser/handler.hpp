@@ -23,13 +23,20 @@ public:
 
 	void setTicks(int numtick);
 
+	void addTicks(int numtick);
+
+	void shiftTicks();
+
 	void setBytes(int numBytes);
+
+	void addBytes(int numBytes);
 
 	void setMessage(channelMessage mess);
 
 	void setData1(uint8_t data);
 
 	void setData2(uint8_t data);
+
 
 private:
 	int ticks{ 0 };

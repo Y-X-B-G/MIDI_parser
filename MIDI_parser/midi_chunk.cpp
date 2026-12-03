@@ -24,8 +24,20 @@ void MidiChunk::setTicks(int numtick) {
 	this->ticks = numtick;
 };
 
+void MidiChunk::addTicks(int numtick) {
+	this->ticks += numtick;
+};
+
+void MidiChunk::shiftTicks() {
+	this->ticks <<= 7;
+};
+
 void MidiChunk::setBytes(int numBytes) {
 	this->bytes = numBytes;
+};
+
+void MidiChunk::addBytes(int numBytes) {
+	this->bytes += numBytes;
 };
 
 void MidiChunk::setMessage(channelMessage mess) {

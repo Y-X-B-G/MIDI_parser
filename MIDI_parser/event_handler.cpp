@@ -17,28 +17,29 @@ void channelMsgHandler(std::ifstream& file, MidiChunk& chunk) {
 		// handler called will need to be passed statusByte NOT currentByte
 		return;
 	}
-
-	chunk.setMessage(currentByte & 0xF0);
+	else {
+		chunk.setMessage(static_cast<channelMessage>(currentByte & 0xF0));
+	}
 
 	if (currentByte >= 0xF0) {
 		std::cout << "Meta event or SysEx." << std::endl;
 		// FF -> meta, F0 or F7 -> SysEx, ignore message?
 		return;
 	}
-	switch (currentByte & 0xF0) {
-		case (static_cast<int>(channelMessage::noteOff)):
+	switch (chunk.getChannelMessage()) {
+		case (channelMessage::noteOff):
 			break;
-		case (static_cast<int>(channelMessage::noteOn)):
+		case (channelMessage::noteOn):
 			break;
-		case (static_cast<int>(channelMessage::polyKeyPressure)):
+		case (channelMessage::polyKeyPressure):
 			break;
-		case (static_cast<int>(channelMessage::controlChange)):
+		case (channelMessage::controlChange):
 			break;
-		case (static_cast<int>(channelMessage::programChange)):
+		case (channelMessage::programChange):
 			break;
-		case (static_cast<int>(channelMessage::channelPressure)):
+		case (channelMessage::channelPressure):
 			break;
-		case (static_cast<int>(channelMessage::pitchBend)):
+		case (channelMessage::pitchBend):
 			break;
 	}
 }
