@@ -25,19 +25,19 @@ void channelMsgHandler(std::ifstream& file, uint8_t &statusByte) {
 		return;
 	}
 	switch (currentByte & 0xF0) {
-		case (noteOff):
+		case (static_cast<int>(channelMessage::noteOff)):
 			break;
-		case (noteOn):
+		case (static_cast<int>(channelMessage::noteOn))x`:
 			break;
-		case (polyKeyPressure):
+		case (static_cast<int>(channelMessage::polyKeyPressure)):
 			break;
-		case (controlChange):
+		case (static_cast<int>(channelMessage::controlChange)):
 			break;
-		case (programChange):
+		case (static_cast<int>(channelMessage::programChange)):
 			break;
-		case (channelPressure):
+		case (static_cast<int>(channelMessage::channelPressure)):
 			break;
-		case (pitchBend):
+		case (static_cast<int>(channelMessage::pitchBend)):
 			break;
 	}
 }
