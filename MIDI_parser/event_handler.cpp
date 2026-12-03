@@ -44,11 +44,23 @@ void channelMsgHandler(std::ifstream& file, MidiChunk& chunk) {
 }
 
 void eventNoteOn(std::ifstream& file, MidiChunk &var_name) {
-	// var_name.setTicks()
-	// var_name.setBytes()
-	// var_name.setChanMsg()
+	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
+
+	var_name.setBytes(2);
+	// var_name.setMessage(channelMessage "Note On");
+	file.read(reinterpret_cast<char*>(&helper), 1);
+	var_name.setData1(helper);
+	file.read(reinterpret_cast<char*>(&helper), 1);
+	var_name.setData2(helper);
 }
 
-void eventNoteOff() {
+void eventNoteOff(std::ifstream& file, MidiChunk& var_name) {
+	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
 
+	var_name.setBytes(2);
+	// var_name.setMessage(channelMessage "Note Off");
+	file.read(reinterpret_cast<char*>(&helper), 1);
+	var_name.setData1(helper);
+	file.read(reinterpret_cast<char*>(&helper), 1);
+	var_name.setData2(helper);
 }
