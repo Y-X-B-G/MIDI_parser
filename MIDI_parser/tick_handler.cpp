@@ -1,6 +1,6 @@
 #include "handler.hpp"
 
-[[nodiscard]] tickReturn tickHandler(std::ifstream &file) {
+[[nodiscard]] void tickHandler(std::ifstream &file, MidiChunk &chunk) {
 	/*
 	@params
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
@@ -8,7 +8,6 @@
 		tickReturn - A struct with the total number of ticks for the current chunk and the number of bytes read
 	*/
 	uint8_t currentByte;
-	tickReturn ticks{};
 	do {
 		file.read(reinterpret_cast<char*>(&currentByte), sizeof(currentByte));
 		ticks.bytesRead += sizeof(currentByte);
