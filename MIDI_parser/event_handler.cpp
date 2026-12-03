@@ -42,3 +42,11 @@ void channelMsgHandler(std::ifstream& file, MidiChunk& chunk) {
 			break;
 	}
 }
+
+void eventNoteOn(MidiChunk &var_name) {
+
+}
+
+void eventNoteOff() {
+
+}
