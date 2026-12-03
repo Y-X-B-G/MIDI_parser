@@ -4,10 +4,38 @@ int MidiChunk::getTicks() {
 	return this->ticks;
 };
 
-int getBytes();
+int MidiChunk::getBytes() {
+	return this->bytes;
+};
 
-channelMessage getChannelMessage();
+channelMessage MidiChunk::getChannelMessage() {
+	return this->message;
+};
 
-uint8_t getdata1();
+uint8_t MidiChunk::getdata1() {
+	return this->data1;
+};
 
-uint8_t getdata2();
+uint8_t MidiChunk::getdata2() {
+	return this->data2;
+};
+
+void MidiChunk::setTicks(int numtick) {
+	this->ticks = numtick;
+};
+
+void MidiChunk::setBytes(int numBytes) {
+	this->bytes = numBytes;
+};
+
+void MidiChunk::setMessage(channelMessage mess) {
+	this->message = mess;
+};
+
+void MidiChunk::setData1(uint8_t data) {
+	this->data1 = data;
+};
+
+void MidiChunk::setData2(uint8_t data) {
+	this->data2 = data;
+};

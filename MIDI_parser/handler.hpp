@@ -21,6 +21,15 @@ public:
 
 	uint8_t getdata2();
 
+	void setTicks(int numtick);
+
+	void setBytes(int numBytes);
+
+	void setMessage(channelMessage mess);
+
+	void setData1(uint8_t data);
+
+	void setData2(uint8_t data);
 
 private:
 	int ticks{ 0 };
@@ -31,6 +40,6 @@ private:
 };
 
 
-[[nodiscard]] MidiChunk tickHandler(std::ifstream &file);
+[[nodiscard]] void tickHandler(std::ifstream &file);
 
 [[nodiscard]] bool tickTranslate(const int rawData, int &tick);
