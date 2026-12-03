@@ -1,8 +1,10 @@
 
-#include "event.hpp"
 #include <iostream>
+#include "event.hpp"
+#include "handler.hpp"
 
-void channelMsgHandler(std::ifstream& file, uint8_t &statusByte) {
+
+void channelMsgHandler(std::ifstream& file, MidiChunk& chunk) {
 	/*
 	@params
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
@@ -16,7 +18,7 @@ void channelMsgHandler(std::ifstream& file, uint8_t &statusByte) {
 		return;
 	}
 
-	statusByte = currentByte;
+	chunk.setMessage(currentByte & 0xF0);
 
 	if (currentByte >= 0xF0) {
 		std::cout << "Meta event or SysEx." << std::endl;
@@ -26,7 +28,7 @@ void channelMsgHandler(std::ifstream& file, uint8_t &statusByte) {
 	switch (currentByte & 0xF0) {
 		case (static_cast<int>(channelMessage::noteOff)):
 			break;
-		case (static_cast<int>(channelMessage::noteOn))x`:
+		case (static_cast<int>(channelMessage::noteOn)):
 			break;
 		case (static_cast<int>(channelMessage::polyKeyPressure)):
 			break;
