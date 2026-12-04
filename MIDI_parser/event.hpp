@@ -287,3 +287,16 @@ static const std::string instrument[] = {
 
 void channelMsgHandler(std::ifstream& file, uint8_t &statusByte);
 
+void eventNoteOn(std::ifstream& file, MidiChunk& var_name);
+
+void eventNoteOff(std::ifstream& file, MidiChunk& var_name);
+
+void eventPolyKeyPres(std::ifstream& file, MidiChunk& var_name);
+
+void eventControlChange(std::ifstream& file, MidiChunk& var_name);
+
+void eventProgChange(std::ifstream& file, MidiChunk& var_name);
+
+void eventChannelPressure(std::ifstream& file, MidiChunk& var_name);
+
+void eventPitchBend(std::ifstream& file, MidiChunk& var_name);
