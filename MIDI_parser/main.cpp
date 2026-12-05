@@ -1,6 +1,6 @@
-#include "handler.hpp"
 #include <iostream>
 #include <string_view>
+#include "event.hpp"
 
 int main()
 {
@@ -20,9 +20,11 @@ int main()
 		std::ifstream midiFile(filename, std::ifstream::binary);
 		//Add header handler
 
+		//Just use one instance of the chunk class and reset values as needed?
 		MidiChunk currentChunk;
+		//We need to loop here but we need to figure out what the eof looks like
 		tickHandler(midiFile, currentChunk);
-
+		channelMsgHandler(midiFile, currentChunk);
 		//Add handler calls
 
 		break;

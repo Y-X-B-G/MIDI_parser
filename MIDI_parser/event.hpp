@@ -1,7 +1,9 @@
 #pragma once
 #include <fstream>
 #include <string>
+#include "handler.hpp"
 
+/*
 // may need to fix this file later. this is for channel messages 8n-En NOT meta events.
 struct eventReturn {
     std::string type;
@@ -10,6 +12,7 @@ struct eventReturn {
     int databyte1;
     int databyte2; // set to -1 if only 1 data byte possibly?
 };
+*/
 
 enum class channelMessage : uint8_t {
     noteOff = 0x80,
@@ -21,6 +24,54 @@ enum class channelMessage : uint8_t {
     pitchBend = 0xE0,
     metaEvent = 0xFF,
 };
+
+
+class MidiChunk {
+public:
+    //MidiChunk() = delete;
+    /*
+    MidiChunk() {
+        this->message = channelMessage::metaEvent;
+    }
+    */
+    int getTicks();
+
+    int getBytes();
+
+    channelMessage getChannelMessage();
+
+    uint8_t getdata1();
+
+    uint8_t getdata2();
+
+    void setTicks(int numtick);
+
+    void addTicks(int numtick);
+
+    void shiftTicks();
+
+    void setBytes(int numBytes);
+
+    void addBytes(int numBytes);
+
+    void subBytes(int numBytes);
+
+    void setMessage(channelMessage mess);
+
+    void setData1(uint8_t data);
+
+    void setData2(uint8_t data);
+
+
+private:
+    int ticks{ 0 };
+    int bytes{ 0 }; //Set to the number of bytes in the current header and subtract as we read to keep track of which track we are in
+    int tracks{ 0 }; //Set when reading the header 
+    channelMessage message{ channelMessage::metaEvent };
+    uint8_t data1{ 0 };
+    [[maybe_unused]] uint8_t data2{ 0 };
+};
+
 
 enum programChangeTable {
     acousticGrandPiano = 1,
@@ -285,7 +336,12 @@ static const std::string instrument[] = {
     "Gunshot"
 };
 
-void channelMsgHandler(std::ifstream& file, uint8_t &statusByte);
+
+void tickHandler(std::ifstream& file, MidiChunk& chunk);
+
+[[nodiscard]] bool tickTranslate(const int rawData, int& tick);
+
+void channelMsgHandler(std::ifstream& file, MidiChunk& chunk);
 
 void eventNoteOn(std::ifstream& file, MidiChunk& var_name);
 

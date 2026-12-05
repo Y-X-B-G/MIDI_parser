@@ -1,10 +1,9 @@
 
 #include <iostream>
 #include "event.hpp"
-#include "handler.hpp"
 
 
-void channelMsgHandler(std::ifstream& file, MidiChunk& chunk) {
+void channelMsgHandler(std::ifstream &file, MidiChunk &chunk) {
 	/*
 	@params
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
@@ -26,21 +25,28 @@ void channelMsgHandler(std::ifstream& file, MidiChunk& chunk) {
 		// FF -> meta, F0 or F7 -> SysEx, ignore message?
 		return;
 	}
-	switch (chunk.getChannelMessage()) {
-		case (channelMessage::noteOff):
+	switch (static_cast<int>(chunk.getChannelMessage())) {
+		case (static_cast<int>(channelMessage::noteOff)):
 			eventNoteOn(file, chunk);
-		case (channelMessage::noteOn):
+			break;
+		case (static_cast<int>(channelMessage::noteOn)):
 			eventNoteOff(file, chunk);
-		case (channelMessage::polyKeyPressure):
+			break;
+		case (static_cast<int>(channelMessage::polyKeyPressure)):
 			eventPolyKeyPres(file, chunk);
-		case (channelMessage::controlChange):
+			break;
+		case (static_cast<int>(channelMessage::controlChange)):
 			eventControlChange(file, chunk);
-		case (channelMessage::programChange):
+			break;
+		case (static_cast<int>(channelMessage::programChange)):
 			eventProgChange(file, chunk);
-		case (channelMessage::channelPressure):
+			break;
+		case (static_cast<int>(channelMessage::channelPressure)):
 			eventChannelPressure(file, chunk);
-		case (channelMessage::pitchBend):
+			break;
+		case (static_cast<int>(channelMessage::pitchBend)):
 			eventPitchBend(file, chunk);
+			break;
 	}
 }
 

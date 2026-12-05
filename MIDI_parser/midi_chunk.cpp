@@ -1,4 +1,4 @@
-#include "handler.hpp"
+#include "event.hpp"
 
 int MidiChunk::getTicks() {
 	return this->ticks;
@@ -38,6 +38,10 @@ void MidiChunk::setBytes(int numBytes) {
 
 void MidiChunk::addBytes(int numBytes) {
 	this->bytes += numBytes;
+};
+
+void MidiChunk::subBytes(int numBytes) {
+	this->bytes -= numBytes;
 };
 
 void MidiChunk::setMessage(channelMessage mess) {

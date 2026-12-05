@@ -1,11 +1,9 @@
-#include "handler.hpp"
+#include "event.hpp"
 
 void tickHandler(std::ifstream &file, MidiChunk &chunk) {
 	/*
 	@params
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
-	@returns
-		tickReturn - A struct with the total number of ticks for the current chunk and the number of bytes read
 	*/
 	uint8_t currentByte;
 	do {

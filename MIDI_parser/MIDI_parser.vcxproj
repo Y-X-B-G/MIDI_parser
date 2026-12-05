@@ -124,7 +124,6 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="event.hpp" />
-    <ClInclude Include="handler.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="event_handler.cpp" />
