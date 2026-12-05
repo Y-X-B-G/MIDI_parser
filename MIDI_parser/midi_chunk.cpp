@@ -8,8 +8,20 @@ int MidiChunk::getBytes() {
 	return this->bytes;
 };
 
+bool MidiChunk::zeroBytes() {
+	return this->bytes <= 0;
+};
+
 channelMessage MidiChunk::getChannelMessage() {
 	return this->message;
+};
+
+int MidiChunk::getTracks() {
+	return this->tracks;
+};
+
+bool MidiChunk::zeroTracks() {
+	return this->tracks <= 0;
 };
 
 uint8_t MidiChunk::getdata1() {
@@ -46,6 +58,14 @@ void MidiChunk::subBytes(int numBytes) {
 
 void MidiChunk::setMessage(channelMessage mess) {
 	this->message = mess;
+};
+
+void MidiChunk::setTracks(int numTracks) {
+	this->tracks = numTracks;
+};
+
+void MidiChunk::subTracks(int numTracks) {
+	this->tracks -= numTracks;
 };
 
 void MidiChunk::setData1(uint8_t data) {

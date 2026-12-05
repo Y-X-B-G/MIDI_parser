@@ -8,7 +8,7 @@ void tickHandler(std::ifstream &file, MidiChunk &chunk) {
 	uint8_t currentByte;
 	do {
 		file.read(reinterpret_cast<char*>(&currentByte), sizeof(currentByte));
-		chunk.addBytes(sizeof(currentByte));
+		chunk.subBytes(sizeof(currentByte));
 		chunk.shiftTicks();
 		chunk.addTicks(static_cast<int>(0b0111'1111 & currentByte));
 	} while (currentByte & 0b1000'0000);

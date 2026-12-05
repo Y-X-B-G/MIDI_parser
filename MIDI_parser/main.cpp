@@ -18,15 +18,19 @@ int main()
 		[[maybe_unused]] std::string filename;
 		std::cin >> filename;
 		std::ifstream midiFile(filename, std::ifstream::binary);
-		//Add header handler
-
 		//Just use one instance of the chunk class and reset values as needed?
 		MidiChunk currentChunk;
-		//We need to loop here but we need to figure out what the eof looks like
-		tickHandler(midiFile, currentChunk);
-		channelMsgHandler(midiFile, currentChunk);
-		//Add handler calls
-
+		//Add header handler which sets the total number of tracks in current chunk
+		while (!currentChunk.zeroTracks()) {
+			//Add handler for track header this sets the number of bytes in the current track
+			while (!currentChunk.zeroBytes()) {
+				tickHandler(midiFile, currentChunk);
+				channelMsgHandler(midiFile, currentChunk);
+				//Add handler calls
+			}
+			//At the end of the current track decrease the number of tracks
+			currentChunk.subTracks(1);
+		}
 		break;
 	}
 	default:

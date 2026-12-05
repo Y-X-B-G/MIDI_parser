@@ -38,7 +38,13 @@ public:
 
     int getBytes();
 
+    bool zeroBytes();
+
     channelMessage getChannelMessage();
+
+    int getTracks();
+
+    bool zeroTracks();
 
     uint8_t getdata1();
 
@@ -57,6 +63,10 @@ public:
     void subBytes(int numBytes);
 
     void setMessage(channelMessage mess);
+
+    void setTracks(int numTracks);
+
+    void subTracks(int numTracks);
 
     void setData1(uint8_t data);
 
