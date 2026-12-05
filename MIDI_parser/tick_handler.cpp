@@ -1,6 +1,6 @@
 #include "handler.hpp"
 
-[[nodiscard]] void tickHandler(std::ifstream &file, MidiChunk &chunk) {
+void tickHandler(std::ifstream &file, MidiChunk &chunk) {
 	/*
 	@params
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read

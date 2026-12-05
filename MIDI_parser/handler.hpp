@@ -47,6 +47,6 @@ private:
 };
 
 
-[[nodiscard]] void tickHandler(std::ifstream &file);
+void tickHandler(std::ifstream &file, MidiChunk& chunk);
 
 [[nodiscard]] bool tickTranslate(const int rawData, int &tick);

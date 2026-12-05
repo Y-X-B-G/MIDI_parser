@@ -47,7 +47,7 @@ void channelMsgHandler(std::ifstream& file, MidiChunk& chunk) {
 void eventNoteOn(std::ifstream& file, MidiChunk &var_name) {
 	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
 
-	var_name.setBytes(2);
+	var_name.addBytes(2);
 	// var_name.setMessage(channelMessage "Note On");
 	file.read(reinterpret_cast<char*>(&helper), 1);
 	var_name.setData1(helper);
@@ -58,7 +58,7 @@ void eventNoteOn(std::ifstream& file, MidiChunk &var_name) {
 void eventNoteOff(std::ifstream& file, MidiChunk& var_name) {
 	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
 
-	var_name.setBytes(2);
+	var_name.addBytes(2);
 	// var_name.setMessage(channelMessage "Note Off");
 	file.read(reinterpret_cast<char*>(&helper), 1);
 	var_name.setData1(helper);
@@ -69,7 +69,7 @@ void eventNoteOff(std::ifstream& file, MidiChunk& var_name) {
 void eventPolyKeyPres(std::ifstream& file, MidiChunk& var_name) {
 	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
 
-	var_name.setBytes(2);
+	var_name.addBytes(2);
 	// var_name.setMessage(channelMessage "Polyphonic Key Pressure");
 	file.read(reinterpret_cast<char*>(&helper), 1);
 	var_name.setData1(helper);
@@ -80,7 +80,7 @@ void eventPolyKeyPres(std::ifstream& file, MidiChunk& var_name) {
 void eventControlChange(std::ifstream& file, MidiChunk& var_name) {
 	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
 
-	var_name.setBytes(2);
+	var_name.addBytes(2);
 	// var_name.setMessage(channelMessage "Control Change");
 	file.read(reinterpret_cast<char*>(&helper), 1);
 	var_name.setData1(helper);
@@ -91,7 +91,7 @@ void eventControlChange(std::ifstream& file, MidiChunk& var_name) {
 void eventProgChange(std::ifstream& file, MidiChunk& var_name) {
 	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
 
-	var_name.setBytes(2);
+	var_name.addBytes(2);
 	// var_name.setMessage(channelMessage "Program Change");
 	file.read(reinterpret_cast<char*>(&helper), 1);
 	var_name.setData1(helper);
@@ -101,7 +101,7 @@ void eventProgChange(std::ifstream& file, MidiChunk& var_name) {
 void eventChannelPressure(std::ifstream& file, MidiChunk& var_name) {
 	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
 
-	var_name.setBytes(2);
+	var_name.addBytes(2);
 	// var_name.setMessage(channelMessage "Channel Pressure");
 	file.read(reinterpret_cast<char*>(&helper), 1);
 	var_name.setData1(helper);
@@ -111,7 +111,7 @@ void eventChannelPressure(std::ifstream& file, MidiChunk& var_name) {
 void eventPitchBend(std::ifstream& file, MidiChunk& var_name) {
 	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
 
-	var_name.setBytes(2);
+	var_name.addBytes(2);
 	// var_name.setMessage(channelMessage "Pitch Bend");
 	file.read(reinterpret_cast<char*>(&helper), 1);
 	var_name.setData1(helper);

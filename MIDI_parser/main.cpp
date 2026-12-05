@@ -1,5 +1,6 @@
 #include "handler.hpp"
 #include <iostream>
+#include <string_view>
 
 int main()
 {
@@ -12,9 +13,22 @@ int main()
 
 	switch (mode) {
 	case 0:
-		//Haven't written this yet
+	{
+		//opens file
+		[[maybe_unused]] std::string filename;
+		std::cin >> filename;
+		std::ifstream midiFile(filename, std::ifstream::binary);
+		//Add header handler
+
+		MidiChunk currentChunk;
+		tickHandler(midiFile, currentChunk);
+
+		//Add handler calls
+
 		break;
+	}
 	default:
+	{
 		//Loop for each chunk
 		while (true) {
 			int totalTick{ 0 };
@@ -29,6 +43,7 @@ int main()
 			std::cout << "Ticks: " << totalTick << std::endl;
 		}
 		break;
+	}
 	}
 	return 0;
 }
