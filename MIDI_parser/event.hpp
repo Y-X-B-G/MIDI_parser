@@ -1,7 +1,7 @@
 #pragma once
 #include <fstream>
 #include <string>
-#include "handler.hpp"
+#include <assert.h>
 
 /*
 // may need to fix this file later. this is for channel messages 8n-En NOT meta events.

@@ -53,6 +53,7 @@ void MidiChunk::addBytes(int numBytes) {
 };
 
 void MidiChunk::subBytes(int numBytes) {
+	assert(this->getBytes() >= numBytes);
 	this->bytes -= numBytes;
 };
 
@@ -65,6 +66,7 @@ void MidiChunk::setTracks(int numTracks) {
 };
 
 void MidiChunk::subTracks(int numTracks) {
+	assert(this->getTracks() >= numTracks);
 	this->tracks -= numTracks;
 };
 
