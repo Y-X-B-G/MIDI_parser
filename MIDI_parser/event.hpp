@@ -353,16 +353,6 @@ void tickHandler(std::ifstream& file, MidiChunk& chunk);
 
 void channelMsgHandler(std::ifstream& file, MidiChunk& chunk);
 
-void eventNoteOn(std::ifstream& file, MidiChunk& var_name);
+void eventOneByte(std::ifstream& file, MidiChunk& var_name);
 
-void eventNoteOff(std::ifstream& file, MidiChunk& var_name);
-
-void eventPolyKeyPres(std::ifstream& file, MidiChunk& var_name);
-
-void eventControlChange(std::ifstream& file, MidiChunk& var_name);
-
-void eventProgChange(std::ifstream& file, MidiChunk& var_name);
-
-void eventChannelPressure(std::ifstream& file, MidiChunk& var_name);
-
-void eventPitchBend(std::ifstream& file, MidiChunk& var_name);
+void eventTwoByte(std::ifstream& file, MidiChunk& var_name);

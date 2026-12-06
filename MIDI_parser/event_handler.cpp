@@ -2,7 +2,6 @@
 #include <iostream>
 #include "event.hpp"
 
-
 void channelMsgHandler(std::ifstream &file, MidiChunk &chunk) {
 	/*
 	@params
@@ -27,101 +26,52 @@ void channelMsgHandler(std::ifstream &file, MidiChunk &chunk) {
 	}
 	switch (static_cast<int>(chunk.getChannelMessage())) {
 		case (static_cast<int>(channelMessage::noteOff)):
-			eventNoteOn(file, chunk);
+			eventTwoByte(file, chunk);
 			break;
 		case (static_cast<int>(channelMessage::noteOn)):
-			eventNoteOff(file, chunk);
+			eventTwoByte(file, chunk);
 			break;
 		case (static_cast<int>(channelMessage::polyKeyPressure)):
-			eventPolyKeyPres(file, chunk);
+			eventTwoByte(file, chunk);
 			break;
 		case (static_cast<int>(channelMessage::controlChange)):
-			eventControlChange(file, chunk);
+			eventTwoByte(file, chunk);
 			break;
 		case (static_cast<int>(channelMessage::programChange)):
-			eventProgChange(file, chunk);
+			eventOneByte(file, chunk);
 			break;
 		case (static_cast<int>(channelMessage::channelPressure)):
-			eventChannelPressure(file, chunk);
+			eventOneByte(file, chunk);
 			break;
 		case (static_cast<int>(channelMessage::pitchBend)):
-			eventPitchBend(file, chunk);
+			eventTwoByte(file, chunk);
 			break;
 	}
 }
+/*
+void midiHeaderHandler(std::ifstream &file) {
+	need to compare first 8 bytes to 4D 54 68 64  00 00 00 06 (must be EXACT match or invalid midi)
+	read format bytes 00 0x (format 0-2)
+	read track bytes 00 0y (num tracks, max may be 16 but need to verify)
+	read ticks/quarter note bytes 00 zz
+}
+*/
 
-void eventNoteOn(std::ifstream& file, MidiChunk &var_name) {
+
+void eventOneByte(std::ifstream& file, MidiChunk& var_name) {
 	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
 
 	var_name.subBytes(2);
-	// var_name.setMessage(channelMessage "Note On");
+	file.read(reinterpret_cast<char*>(&helper), 1);
+	var_name.setData1(helper);
+}
+
+void eventTwoByte(std::ifstream& file, MidiChunk &var_name) {
+	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
+
+	var_name.subBytes(2);
 	file.read(reinterpret_cast<char*>(&helper), 1);
 	var_name.setData1(helper);
 	file.read(reinterpret_cast<char*>(&helper), 1);
 	var_name.setData2(helper);
-}
-
-void eventNoteOff(std::ifstream& file, MidiChunk& var_name) {
-	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
-
-	var_name.subBytes(2);
-	// var_name.setMessage(channelMessage "Note Off");
-	file.read(reinterpret_cast<char*>(&helper), 1);
-	var_name.setData1(helper);
-	file.read(reinterpret_cast<char*>(&helper), 1);
-	var_name.setData2(helper);
-}
-
-void eventPolyKeyPres(std::ifstream& file, MidiChunk& var_name) {
-	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
-
-	var_name.subBytes(2);
-	// var_name.setMessage(channelMessage "Polyphonic Key Pressure");
-	file.read(reinterpret_cast<char*>(&helper), 1);
-	var_name.setData1(helper);
-	file.read(reinterpret_cast<char*>(&helper), 1);
-	var_name.setData2(helper);
-}
-
-void eventControlChange(std::ifstream& file, MidiChunk& var_name) {
-	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
-
-	var_name.subBytes(2);
-	// var_name.setMessage(channelMessage "Control Change");
-	file.read(reinterpret_cast<char*>(&helper), 1);
-	var_name.setData1(helper);
-	file.read(reinterpret_cast<char*>(&helper), 1);
-	var_name.setData2(helper);
-}
-
-void eventProgChange(std::ifstream& file, MidiChunk& var_name) {
-	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
-
-	var_name.subBytes(2);
-	// var_name.setMessage(channelMessage "Program Change");
-	file.read(reinterpret_cast<char*>(&helper), 1);
-	var_name.setData1(helper);
-	// no 2nd databyte, how to handle?
-}
-
-void eventChannelPressure(std::ifstream& file, MidiChunk& var_name) {
-	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
-
-	var_name.subBytes(2);
-	// var_name.setMessage(channelMessage "Channel Pressure");
-	file.read(reinterpret_cast<char*>(&helper), 1);
-	var_name.setData1(helper);
-	// no 2nd databyte, how to handle?
-}
-
-void eventPitchBend(std::ifstream& file, MidiChunk& var_name) {
-	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
-
-	var_name.subBytes(2);
-	// var_name.setMessage(channelMessage "Pitch Bend");
-	file.read(reinterpret_cast<char*>(&helper), 1);
-	var_name.setData1(helper);
-	file.read(reinterpret_cast<char*>(&helper), 1);
-	var_name.setData2(helper);
-	// NOTE: when printing this, both bytes should make up a 14 bit val that tells us abt the pitch bend. 
 }
