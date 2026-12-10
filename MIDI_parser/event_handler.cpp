@@ -61,7 +61,7 @@ void midiHeaderHandler(std::ifstream &file) {
 void eventOneByte(std::ifstream& file, MidiChunk& var_name) {
 	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
 
-	var_name.subBytes(2);
+	var_name.subBytes(1);
 	file.read(reinterpret_cast<char*>(&helper), 1);
 	var_name.setData1(helper);
 }

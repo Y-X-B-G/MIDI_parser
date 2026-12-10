@@ -77,3 +77,16 @@ void MidiChunk::setData1(uint8_t data) {
 void MidiChunk::setData2(uint8_t data) {
 	this->data2 = data;
 };
+
+void MidiChunk::resetChunk() {
+	this->setTicks(0);
+	this->setData1(0);
+	this->setData2(0);
+
+};
+
+void MidiChunk::printChunkInfo() {
+	std::cout << "Delay: " << ticks << ", ";
+	std::cout << "Status Byte: " << this->statusMap[this->getChannelMessage()] << ", ";
+
+}

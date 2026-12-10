@@ -2,6 +2,8 @@
 #include <fstream>
 #include <string>
 #include <assert.h>
+#include <map>
+#include <iostream>
 
 /*
 // may need to fix this file later. this is for channel messages 8n-En NOT meta events.
@@ -24,7 +26,6 @@ enum class channelMessage : uint8_t {
     pitchBend = 0xE0,
     metaEvent = 0xFF,
 };
-
 
 class MidiChunk {
 public:
@@ -72,7 +73,10 @@ public:
 
     void setData2(uint8_t data);
 
+    void resetChunk();
 
+    void printChunkInfo();
+       
 private:
     int ticks{ 0 };
     int bytes{ 0 }; //Set to the number of bytes in the current header and subtract as we read to keep track of which track we are in
@@ -80,6 +84,11 @@ private:
     channelMessage message{ channelMessage::metaEvent };
     uint8_t data1{ 0 };
     [[maybe_unused]] uint8_t data2{ 0 };
+
+    std::map<channelMessage, std::string> statusMap{ {channelMessage::noteOff, "note Off"}, {channelMessage::noteOn, "note On"},
+    {channelMessage::polyKeyPressure, "Polyphonic key pressure"}, {channelMessage::controlChange, "Control Change"},
+    {channelMessage::programChange, "Program Change"}, {channelMessage::channelPressure, "Channel Pressure"},
+    {channelMessage::pitchBend, "Pitch Bend"}, {channelMessage::metaEvent, "Meta Event"} };
 };
 
 

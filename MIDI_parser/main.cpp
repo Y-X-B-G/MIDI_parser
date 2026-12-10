@@ -27,6 +27,11 @@ int main()
 				tickHandler(midiFile, currentChunk);
 				channelMsgHandler(midiFile, currentChunk);
 				//Add handler calls
+
+
+				//print the chunk
+
+				currentChunk.resetChunk();
 			}
 			//At the end of the current track decrease the number of tracks
 			currentChunk.subTracks(1);
