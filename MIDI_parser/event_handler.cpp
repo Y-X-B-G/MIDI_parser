@@ -50,16 +50,18 @@ void channelMsgHandler(std::ifstream &file, MidiChunk &chunk) {
 			break;
 	}
 }
-void midiHeaderHandler(std::ifstream &file) {
+void midiHeaderHandler(std::ifstream& file, MidiChunk& var_name) {
 	/*
 	@params
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
+		MidiChunk var_name -
 	*/
 	uint64_t firstBytes;
 	uint16_t currentBytes;
 
 	file.read(reinterpret_cast<char*>(&firstBytes), 8);
 
+	// First 8 bytes of valid MIDI are ALWAYS: 4D 54 68 64 00 00 00 06, ignore file if not the case here
 	if (firstBytes != 0x4D54686400000006) {
 		std::cout << "MIDI Header BAD." << std::endl;
 		std::abort();
@@ -68,9 +70,28 @@ void midiHeaderHandler(std::ifstream &file) {
 	file.read(reinterpret_cast<char*>(&currentBytes), 2);
 	std::cout << "Type " << currentBytes << " MIDI, "; // prints MIDI type as integer (0-2)
 	file.read(reinterpret_cast<char*>(&currentBytes), 2);
+
+	var_name.setTracks(currentBytes); // set midiChunk tracks num
 	std::cout << "Num of tracks: " << currentBytes << ", "; // prints num of tracks as integer (0-16)
+
 	file.read(reinterpret_cast<char*>(&currentBytes), 2);
 	std::cout << "Division: " << currentBytes << std::endl; // prints ticks per quarter note as integer (0-16)
+}
+
+void trackHeaderHandler(std::ifstream& file, MidiChunk& var_name) {
+	/*
+	@params
+		std::ifstream file - A MIDI filesteam with a tick byte ready to read
+		MidiChunk var_name -
+	*/
+	uint32_t currentBytes;
+	file.read(reinterpret_cast<char*>(&currentBytes), 4);
+	if (currentBytes != 0x4D54726B) {
+		std::cout << "Track Header BAD." << std::endl;
+		// need to figure out what to do with track header + data in this case
+	}
+	file.read(reinterpret_cast<char*>(&currentBytes), 4);
+	var_name.setBytes(currentBytes);
 }
 
 
