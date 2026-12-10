@@ -89,7 +89,7 @@ void trackHeaderHandler(std::ifstream& file, MidiChunk& var_name) {
 		// need to figure out what to do with track header + data in this case
 	}
 	file.read(reinterpret_cast<char*>(&currentBytes), 4);
-	// need to put these in midiChunk I think?
+	var_name.setBytes(currentBytes);
 }
 
 
