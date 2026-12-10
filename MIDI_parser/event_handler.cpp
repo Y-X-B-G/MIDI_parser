@@ -17,6 +17,8 @@ void channelMsgHandler(std::ifstream &file, MidiChunk &chunk) {
 	}
 	else {
 		chunk.setMessage(static_cast<channelMessage>(currentByte & 0xF0));
+		chunk.setChannel(static_cast<int>(currentByte & 0x0F));
+		//need to set the channel number as well don't forget to change resetfunction
 	}
 
 	if (currentByte >= 0xF0) {

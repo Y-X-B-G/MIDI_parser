@@ -82,11 +82,49 @@ void MidiChunk::resetChunk() {
 	this->setTicks(0);
 	this->setData1(0);
 	this->setData2(0);
+	this->setChannel(0);
 
 };
 
+void MidiChunk::setChannel(int channel) {
+	this->channel = channel;
+}
+
 void MidiChunk::printChunkInfo() {
 	std::cout << "Delay: " << ticks << ", ";
-	std::cout << "Status Byte: " << this->statusMap[this->getChannelMessage()] << ", ";
+	std::cout << "Status Byte: " << this->statusMap[this->message] << ", ";
 
+	switch (static_cast<int>(this->message)) {
+	case (static_cast<int>(channelMessage::noteOff)):
+		std::cout << "Note Off: " << static_cast<int>(this->data1) << ", ";
+		std::cout << "Release Velocity: " << static_cast<int>(this->data2);
+		break;
+	case (static_cast<int>(channelMessage::noteOn)):
+		std::cout << "Note On: " << static_cast<int>(this->data1) << ", ";
+		std::cout << "Release Velocity: " << static_cast<int>(this->data2);
+		break;
+	case (static_cast<int>(channelMessage::polyKeyPressure)):
+		//two data bytes
+		std::cout << "Note: " << static_cast<int>(this->data1) << ", ";
+		std::cout << "Pressure: " << static_cast<int>(this->data2);
+		break;
+	case (static_cast<int>(channelMessage::controlChange)):
+		//See chat
+		std::cout << "control change"; //This probably needs to change but im lazy
+		break;
+	case (static_cast<int>(channelMessage::programChange)):
+		//instrument change
+		std::cout << "Instrument change to " << instrument[static_cast<int>(this->data1)];
+		break;
+	case (static_cast<int>(channelMessage::channelPressure)):
+		std::cout << "Channel Pressure: " << static_cast<int>(this->data1);
+		break;
+	case (static_cast<int>(channelMessage::pitchBend)):
+		std::cout << ((static_cast<uint16_t>(this->data2 & 0x7F) << 7) | (static_cast<uint16_t>(this->data1 & 0x7F)));
+		break;
+	case (static_cast<int>(channelMessage::metaEvent)):
+		std::cout << "Meta event";
+		break;
+	}
+	std::cout << std::endl;
 }

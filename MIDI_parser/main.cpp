@@ -30,7 +30,7 @@ int main()
 
 
 				//print the chunk
-
+				currentChunk.printChunkInfo();
 				currentChunk.resetChunk();
 			}
 			//At the end of the current track decrease the number of tracks

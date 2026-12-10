@@ -73,15 +73,19 @@ public:
 
     void setData2(uint8_t data);
 
+    void setChannel(int channel);
+
     void resetChunk();
 
     void printChunkInfo();
+
        
 private:
     int ticks{ 0 };
     int bytes{ 0 }; //Set to the number of bytes in the current header and subtract as we read to keep track of which track we are in
     int tracks{ 0 }; //Set when reading the header 
     channelMessage message{ channelMessage::metaEvent };
+    int channel{ 0 };
     uint8_t data1{ 0 };
     [[maybe_unused]] uint8_t data2{ 0 };
 
