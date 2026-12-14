@@ -1,34 +1,34 @@
 #include "event.hpp"
 
-int MidiChunk::getTicks() {
+int MidiChunk::getTicks()  const {
 	return this->ticks;
 };
 
-int MidiChunk::getBytes() {
+int MidiChunk::getBytes()  const {
 	return this->bytes;
 };
 
-bool MidiChunk::zeroBytes() {
+bool MidiChunk::zeroBytes()  const {
 	return this->bytes <= 0;
 };
 
-channelMessage MidiChunk::getChannelMessage() {
+channelMessage MidiChunk::getChannelMessage()  const {
 	return this->message;
 };
 
-int MidiChunk::getTracks() {
+int MidiChunk::getTracks()  const {
 	return this->tracks;
 };
 
-bool MidiChunk::zeroTracks() {
+bool MidiChunk::zeroTracks()  const {
 	return this->tracks <= 0;
 };
 
-uint8_t MidiChunk::getdata1() {
+uint8_t MidiChunk::getdata1()  const {
 	return this->data1;
 };
 
-uint8_t MidiChunk::getdata2() {
+uint8_t MidiChunk::getdata2()  const {
 	return this->data2;
 };
 
