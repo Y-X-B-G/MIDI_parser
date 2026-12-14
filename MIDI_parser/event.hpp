@@ -35,21 +35,21 @@ public:
         this->message = channelMessage::metaEvent;
     }
     */
-    int getTicks() const;
+    const int& getTicks() const;
 
-    int getBytes() const;
+    const int& getBytes() const;
 
     bool zeroBytes() const;
 
-    channelMessage getChannelMessage() const;
+    const channelMessage& getChannelMessage() const;
 
-    int getTracks() const;
+    const int& getTracks() const;
 
     bool zeroTracks() const;
 
-    uint8_t getdata1() const;
+    const uint8_t& getdata1() const;
 
-    uint8_t getdata2() const;
+    const uint8_t& getdata2() const;
 
     void setTicks(int numtick);
 

@@ -1,10 +1,10 @@
 #include "event.hpp"
 
-int MidiChunk::getTicks()  const {
+const int& MidiChunk::getTicks()  const {
 	return this->ticks;
 };
 
-int MidiChunk::getBytes()  const {
+const int& MidiChunk::getBytes()  const {
 	return this->bytes;
 };
 
@@ -12,11 +12,11 @@ bool MidiChunk::zeroBytes()  const {
 	return this->bytes <= 0;
 };
 
-channelMessage MidiChunk::getChannelMessage()  const {
+const channelMessage& MidiChunk::getChannelMessage()  const {
 	return this->message;
 };
 
-int MidiChunk::getTracks()  const {
+const int& MidiChunk::getTracks()  const {
 	return this->tracks;
 };
 
@@ -24,11 +24,11 @@ bool MidiChunk::zeroTracks()  const {
 	return this->tracks <= 0;
 };
 
-uint8_t MidiChunk::getdata1()  const {
+const uint8_t& MidiChunk::getdata1()  const {
 	return this->data1;
 };
 
-uint8_t MidiChunk::getdata2()  const {
+const uint8_t& MidiChunk::getdata2()  const {
 	return this->data2;
 };
 
