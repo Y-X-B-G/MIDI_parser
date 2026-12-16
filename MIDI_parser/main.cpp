@@ -41,8 +41,8 @@ int main()
 	{
 		//opens file
 		[[maybe_unused]] std::string filename;
+		std::cout << "Enter file name" << std::endl;
 		std::cin >> filename;
-		std::cout << "Enter file name";
 		std::ifstream midiFile(filename, std::ifstream::binary);
 		while (mode == 2) {
 			uint8_t firstBytes;
