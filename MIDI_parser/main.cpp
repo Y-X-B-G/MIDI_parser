@@ -26,10 +26,6 @@ int main()
 			while (!currentChunk.zeroBytes()) {
 				tickHandler(midiFile, currentChunk);
 				channelMsgHandler(midiFile, currentChunk);
-				//Add handler calls
-
-
-				//print the chunk
 				currentChunk.printChunkInfo();
 				currentChunk.resetChunk();
 			}
