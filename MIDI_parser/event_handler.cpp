@@ -50,6 +50,7 @@ void channelMsgHandler(std::ifstream &file, MidiChunk &chunk) {
 			break;
 	}
 }
+
 void midiHeaderHandler(std::ifstream& file, MidiChunk& var_name) {
 	/*
 	@params
