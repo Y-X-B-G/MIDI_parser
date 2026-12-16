@@ -37,7 +37,8 @@ int main()
 		break;
 	}
 
-	case 2: 
+	case 2:
+	{
 		//opens file
 		[[maybe_unused]] std::string filename;
 		std::cin >> filename;
@@ -51,6 +52,7 @@ int main()
 			std::cin >> mode;
 		}
 		break;
+	}
 	default:
 	{
 		//Loop for each chunk
