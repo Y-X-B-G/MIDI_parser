@@ -7,6 +7,7 @@ int main()
 	std::cout << "Select Mode" << std::endl;
 	std::cout << "Input 0 for file reading" << std::endl;
 	std::cout << "Input 1 for tick reading" << std::endl;
+	std::cout << "Input 2 for file reading byte by byte" << std::endl;
 
 	static int mode{0};
 	std::cin >> mode;
@@ -17,6 +18,7 @@ int main()
 		//opens file
 		[[maybe_unused]] std::string filename;
 		std::cin >> filename;
+		std::cout << "Enter file name";
 		std::ifstream midiFile(filename, std::ifstream::binary);
 		//Just use one instance of the chunk class and reset values as needed?
 		MidiChunk currentChunk;
@@ -34,6 +36,21 @@ int main()
 		}
 		break;
 	}
+
+	case 2: 
+		//opens file
+		[[maybe_unused]] std::string filename;
+		std::cin >> filename;
+		std::cout << "Enter file name";
+		std::ifstream midiFile(filename, std::ifstream::binary);
+		while (mode == 2) {
+			uint8_t firstBytes;
+			midiFile.read(reinterpret_cast<char*>(&firstBytes), 1);
+			std::cout << std::hex << firstBytes;
+			std::cout << "Type 2 to continue reading" << std::endl;
+			std::cin >> mode;
+		}
+		break;
 	default:
 	{
 		//Loop for each chunk

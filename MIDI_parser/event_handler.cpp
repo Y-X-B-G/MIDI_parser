@@ -1,5 +1,4 @@
 
-#include <iostream>
 #include "event.hpp"
 
 void channelMsgHandler(std::ifstream &file, MidiChunk &chunk) {
