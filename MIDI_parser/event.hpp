@@ -366,6 +366,10 @@ void tickHandler(std::ifstream& file, MidiChunk& chunk);
 
 void channelMsgHandler(std::ifstream& file, MidiChunk& chunk);
 
+void midiHeaderHandler(std::ifstream& file, MidiChunk& var_name);
+
+void trackHeaderHandler(std::ifstream& file, MidiChunk& var_name);
+
 void eventOneByte(std::ifstream& file, MidiChunk& var_name);
 
 void eventTwoByte(std::ifstream& file, MidiChunk& var_name);

@@ -20,9 +20,9 @@ int main()
 		std::ifstream midiFile(filename, std::ifstream::binary);
 		//Just use one instance of the chunk class and reset values as needed?
 		MidiChunk currentChunk;
-		//Add header handler which sets the total number of tracks in current chunk
+		midiHeaderHandler(midiFile, currentChunk);
 		while (!currentChunk.zeroTracks()) {
-			//Add handler for track header this sets the number of bytes in the current track
+			trackHeaderHandler(midiFile, currentChunk);
 			while (!currentChunk.zeroBytes()) {
 				tickHandler(midiFile, currentChunk);
 				channelMsgHandler(midiFile, currentChunk);
