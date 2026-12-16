@@ -73,8 +73,9 @@ void midiHeaderHandler(std::ifstream& file, MidiChunk& var_name) {
 	*/
 	uint64_t firstBytes;
 	uint16_t currentBytes;
-	std::cout << firstBytes << std::endl;
+	
 	file.read(reinterpret_cast<char*>(&firstBytes), 8);
+	std::cout << firstBytes << std::endl;
 
 	// First 8 bytes of valid MIDI are ALWAYS: 4D 54 68 64 00 00 00 06, ignore file if not the case here
 	if (firstBytes != 0x4D54686400000006) {
