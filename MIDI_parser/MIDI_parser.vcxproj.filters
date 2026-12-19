@@ -18,6 +18,9 @@
     <ClInclude Include="event.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="bitmanip.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="tick_handler.cpp">
@@ -30,6 +33,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="midi_chunk.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="bitmanip.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
