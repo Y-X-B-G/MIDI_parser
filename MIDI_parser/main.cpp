@@ -17,8 +17,8 @@ int main()
 	{
 		//opens file
 		[[maybe_unused]] std::string filename;
+		std::cout << "Enter file name: ";
 		std::cin >> filename;
-		std::cout << "Enter file name";
 		std::ifstream midiFile(filename, std::ifstream::binary);
 		//Just use one instance of the chunk class and reset values as needed?
 		MidiChunk currentChunk;
@@ -41,13 +41,16 @@ int main()
 	{
 		//opens file
 		[[maybe_unused]] std::string filename;
-		std::cout << "Enter file name" << std::endl;
+		std::cout << "Enter file name: " << std::endl;
 		std::cin >> filename;
 		std::ifstream midiFile(filename, std::ifstream::binary);
 		while (mode == 2) {
-			uint8_t firstBytes;
-			midiFile.read(reinterpret_cast<char*>(&firstBytes), 1);
-			std::cout << std::hex << firstBytes;
+			uint16_t firstBytes;
+			midiFile.read(reinterpret_cast<char*>(&firstBytes), 2);
+			if (firstBytes == 0x4D54) {
+				std::cout << "The byte is 0x4d" << std::endl;
+			}
+			std::cout << firstBytes << std::endl;
 			std::cout << "Type 2 to continue reading" << std::endl;
 			std::cin >> mode;
 		}

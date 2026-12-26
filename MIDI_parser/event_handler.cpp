@@ -1,5 +1,6 @@
 
 #include "event.hpp"
+#include "bitmanip.hpp"
 
 void channelMsgHandler(std::ifstream &file, MidiChunk &chunk) {
 	/*
@@ -70,10 +71,10 @@ void midiHeaderHandler(std::ifstream& file, MidiChunk& var_name) {
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
 		MidiChunk var_name -
 	*/
-	uint64_t firstBytes;
-	uint16_t currentBytes;
+	uint64_t firstBytes{0};
+	uint16_t currentBytes{0};
 	
-	file.read(reinterpret_cast<char*>(&firstBytes), 8);
+	readBytesIntoType(file, firstBytes);
 	std::cout << firstBytes << std::endl;
 
 	// First 8 bytes of valid MIDI are ALWAYS: 4D 54 68 64 00 00 00 06, ignore file if not the case here
@@ -82,14 +83,21 @@ void midiHeaderHandler(std::ifstream& file, MidiChunk& var_name) {
 		std::abort();
 	}
 
-	file.read(reinterpret_cast<char*>(&currentBytes), 2);
+	currentBytes = 0;
+	readBytesIntoType(file, currentBytes);
+	//file.read(reinterpret_cast<char*>(&currentBytes), 2);
 	std::cout << "Type " << currentBytes << " MIDI, "; // prints MIDI type as integer (0-2)
-	file.read(reinterpret_cast<char*>(&currentBytes), 2);
+
+	currentBytes = 0;
+	readBytesIntoType(file, currentBytes);
+	//file.read(reinterpret_cast<char*>(&currentBytes), 2);
 
 	var_name.setTracks(currentBytes); // set midiChunk tracks num
 	std::cout << "Num of tracks: " << currentBytes << ", "; // prints num of tracks as integer (0-16)
 
-	file.read(reinterpret_cast<char*>(&currentBytes), 2);
+	currentBytes = 0;
+	readBytesIntoType(file, currentBytes);
+	//file.read(reinterpret_cast<char*>(&currentBytes), 2);
 	std::cout << "Division: " << currentBytes << std::endl; // prints ticks per quarter note as integer (0-16)
 }
 
@@ -99,13 +107,15 @@ void trackHeaderHandler(std::ifstream& file, MidiChunk& var_name) {
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
 		MidiChunk var_name -
 	*/
-	uint32_t currentBytes;
-	file.read(reinterpret_cast<char*>(&currentBytes), 4);
+	uint32_t currentBytes{0};
+	readBytesIntoType(file, currentBytes);
 	if (currentBytes != 0x4D54726B) {
 		std::cout << "Track Header BAD." << std::endl;
 		// need to figure out what to do with track header + data in this case
 	}
-	file.read(reinterpret_cast<char*>(&currentBytes), 4);
+	//file.read(reinterpret_cast<char*>(&currentBytes), 4);
+	currentBytes = 0;
+	readBytesIntoType(file, currentBytes);
 	var_name.setBytes(currentBytes);
 }
 
@@ -129,10 +139,11 @@ void eventTwoByte(std::ifstream& file, MidiChunk &var_name) {
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
 		MidiChunk var_name -
 	*/
-	uint16_t helper; // store the read byte here, then pass into the appropriate setter functions
+	uint16_t helper{0}; // store the read byte here, then pass into the appropriate setter functions
 
 	var_name.subBytes(2);
-	file.read(reinterpret_cast<char*>(&helper), 2);
+	//file.read(reinterpret_cast<char*>(&helper), 2);
+	readBytesIntoType(file, helper);
 
 	uint8_t byteOne = static_cast<uint8_t>((helper & 0xFF00) >> 8);
 	uint8_t byteTwo = static_cast<uint8_t>(helper & 0x00FF);
