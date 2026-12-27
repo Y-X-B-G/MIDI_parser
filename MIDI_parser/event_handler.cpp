@@ -20,6 +20,7 @@ void channelMsgHandler(std::ifstream &file, MidiChunk &chunk) {
 		//Handles meta events
 		chunk.setMessage(channelMessage::metaEvent);
 		chunk.setChannel(-1);
+
 		
 	} else {
 		chunk.setMessage(static_cast<channelMessage>(currentByte & 0xF0));
@@ -65,6 +66,12 @@ void channelMsgHandler(std::ifstream &file, MidiChunk &chunk) {
 			break;
 	}
 }
+/*
+void metaEventHandler(std::ifstream& file, MidiChunk& var_name) {
+	// a switch statement will likely be needed here too so we can tell it which byte reader to call
+}
+*/
+
 
 void midiHeaderHandler(std::ifstream& file, MidiChunk& var_name) {
 	/*
@@ -76,7 +83,6 @@ void midiHeaderHandler(std::ifstream& file, MidiChunk& var_name) {
 	uint16_t currentBytes{0};
 	
 	readBytesIntoType(file, firstBytes);
-	std::cout << firstBytes << std::endl;
 
 	// First 8 bytes of valid MIDI are ALWAYS: 4D 54 68 64 00 00 00 06, ignore file if not the case here
 	if (firstBytes != 0x4D54686400000006) {
