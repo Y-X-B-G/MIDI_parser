@@ -1,13 +1,15 @@
 #include "event.hpp"
+#include "bitmanip.hpp"
 
 void tickHandler(std::ifstream &file, MidiChunk &chunk) {
 	/*
 	@params
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
 	*/
-	uint8_t currentByte;
+	uint8_t currentByte{0};
 	do {
-		file.read(reinterpret_cast<char*>(&currentByte), sizeof(currentByte));
+		readBytesIntoType(file, currentByte);
+		//file.read(reinterpret_cast<char*>(&currentByte), sizeof(currentByte));
 		chunk.subBytes(sizeof(currentByte));
 		chunk.shiftTicks();
 		chunk.addTicks(static_cast<int>(0b0111'1111 & currentByte));

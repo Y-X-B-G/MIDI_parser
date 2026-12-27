@@ -7,8 +7,9 @@ void channelMsgHandler(std::ifstream &file, MidiChunk &chunk) {
 	@params
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
 	*/
-	uint8_t currentByte;
-	file.read(reinterpret_cast<char*>(&currentByte), 1);
+	uint8_t currentByte{0};
+	readBytesIntoType(file, currentByte);
+	//file.read(reinterpret_cast<char*>(&currentByte), 1);
 
 	if (currentByte < 0x80) {
 		std::cout << "Running Status Detected." << std::endl;
@@ -129,7 +130,8 @@ void eventOneByte(std::ifstream& file, MidiChunk& var_name) {
 	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
 
 	var_name.subBytes(1);
-	file.read(reinterpret_cast<char*>(&helper), 1);
+	readBytesIntoType(file, helper);
+	//file.read(reinterpret_cast<char*>(&helper), 1);
 	var_name.setData1(helper);
 }
 

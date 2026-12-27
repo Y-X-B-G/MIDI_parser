@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string_view>
 #include "event.hpp"
+#include "bitmanip.hpp"
 
 int main()
 {
@@ -45,8 +46,9 @@ int main()
 		std::cin >> filename;
 		std::ifstream midiFile(filename, std::ifstream::binary);
 		while (mode == 2) {
-			uint16_t firstBytes;
-			midiFile.read(reinterpret_cast<char*>(&firstBytes), 2);
+			uint16_t firstBytes{0};
+			readBytesIntoType(midiFile, firstBytes);
+			//midiFile.read(reinterpret_cast<char*>(&firstBytes), 2);
 			if (firstBytes == 0x4D54) {
 				std::cout << "The byte is 0x4d" << std::endl;
 			}
