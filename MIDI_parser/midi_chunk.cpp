@@ -78,6 +78,10 @@ void MidiChunk::setData2(uint8_t data) {
 	this->data2 = data;
 };
 
+void MidiChunk::setData3(uint8_t data) {
+	this->data3 = data;
+};
+
 void MidiChunk::resetChunk() {
 	this->setTicks(0);
 	this->setData1(0);

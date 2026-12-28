@@ -27,24 +27,24 @@ enum class channelMessage : uint8_t {
     metaEvent = 0xFF,
 };
 
-/*
-* enum metaEventTable {
-*   seqNum = 0x00,
-*   text = 0x01,
-*   copyright = 0x02,
-*   trackName = 0x03,
-*   instName = 0x04,
-*   lyrics = 0x05,
-*   marker = 0x06,
-*   cuePoint = 0x07,
-*   channelPrefix = 0x20,
-*   endOfTrack = 0x2F // MUST BE AT END OF EVERY TRACK,
-*   tempo = 0x51,
-*   smpteOffset = 0x54,
-*   timeSign = 0x58,
-*   seqSpecific = 0x7F,
+
+enum class metaEventTable : uint8_t {
+    seqNum = 0x00,
+    text = 0x01,
+    copyright = 0x02,
+    trackName = 0x03,
+    instName = 0x04,
+    lyrics = 0x05,
+    marker = 0x06,
+    cuePoint = 0x07,
+    channelPrefix = 0x20,
+    endOfTrack = 0x2F, // MUST BE AT END OF EVERY TRACK, //important
+    tempo = 0x51, //important
+    smpteOffset = 0x54,
+    timeSign = 0x58, 
+    seqSpecific = 0x7F,
 };
-*/
+
 
 class MidiChunk {
 public:
@@ -92,6 +92,8 @@ public:
 
     void setData2(uint8_t data);
 
+    void setData3(uint8_t data);
+
     void setChannel(int channel);
 
     void resetChunk();
@@ -107,7 +109,7 @@ private:
     int channel{ 0 };
     uint8_t data1{ 0 };
     [[maybe_unused]] uint8_t data2{ 0 };
-
+    [[maybe_unused]] uint8_t data3{ 0 };
     std::map<channelMessage, std::string> statusMap{ {channelMessage::noteOff, "note Off"}, {channelMessage::noteOn, "note On"},
     {channelMessage::polyKeyPressure, "Polyphonic key pressure"}, {channelMessage::controlChange, "Control Change"},
     {channelMessage::programChange, "Program Change"}, {channelMessage::channelPressure, "Channel Pressure"},
@@ -115,7 +117,7 @@ private:
 };
 
 
-enum programChangeTable {
+enum class programChangeTable {
     acousticGrandPiano = 1,
     brightAcousticPiano = 2,
     electricGrandPiano = 3,
@@ -392,3 +394,5 @@ void trackHeaderHandler(std::ifstream& file, MidiChunk& var_name);
 void eventOneByte(std::ifstream& file, MidiChunk& var_name);
 
 void eventTwoByte(std::ifstream& file, MidiChunk& var_name);
+
+void metaEventHandler(std::ifstream& file, MidiChunk& var_name);

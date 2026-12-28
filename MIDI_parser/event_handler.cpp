@@ -62,15 +62,60 @@ void channelMsgHandler(std::ifstream &file, MidiChunk &chunk) {
 			eventTwoByte(file, chunk);
 			break;
 		case (static_cast<int>(channelMessage::metaEvent)):
-
+			metaEventHandler(file, chunk);
 			break;
 	}
 }
-/*
+
 void metaEventHandler(std::ifstream& file, MidiChunk& var_name) {
+	uint8_t eventType{ 0 };
+	readBytesIntoType(file, eventType);
+	switch (static_cast<int>(eventType)) {
+		case (static_cast<int>(metaEventTable::seqNum)):
+
+			break;
+		case (static_cast<int>(metaEventTable::text)):
+
+			break;
+		case (static_cast<int>(metaEventTable::copyright)):
+
+			break;
+		case (static_cast<int>(metaEventTable::trackName)):
+
+			break;
+		case (static_cast<int>(metaEventTable::instName)):
+
+			break;
+		case (static_cast<int>(metaEventTable::lyrics)):
+
+			break;
+		case (static_cast<int>(metaEventTable::marker)):
+
+			break;
+		case (static_cast<int>(metaEventTable::cuePoint)):
+
+			break;
+		case (static_cast<int>(metaEventTable::channelPrefix)):
+
+			break;
+		case (static_cast<int>(metaEventTable::endOfTrack)):
+			var_name.subTracks(1);
+			break;
+		case (static_cast<int>(metaEventTable::tempo)):
+
+			break;
+		case (static_cast<int>(metaEventTable::smpteOffset)):
+
+			break;
+		case (static_cast<int>(metaEventTable::timeSign)):
+
+			break;
+		case (static_cast<int>(metaEventTable::seqSpecific)):
+
+			break;
+	}
 	// a switch statement will likely be needed here too so we can tell it which byte reader to call
 }
-*/
 
 
 void midiHeaderHandler(std::ifstream& file, MidiChunk& var_name) {
