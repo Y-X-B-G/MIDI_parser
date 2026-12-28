@@ -17,18 +17,7 @@ struct eventReturn {
 */
 
 enum class channelMessage : uint8_t {
-    noteOff = 0x80,
-    noteOn = 0x90,
-    polyKeyPressure = 0xA0,
-    controlChange = 0xB0,
-    programChange = 0xC0,
-    channelPressure = 0xD0,
-    pitchBend = 0xE0,
-    metaEvent = 0xFF,
-};
-
-
-enum class metaEventTable : uint8_t {
+    // meta events
     seqNum = 0x00,
     text = 0x01,
     copyright = 0x02,
@@ -38,13 +27,21 @@ enum class metaEventTable : uint8_t {
     marker = 0x06,
     cuePoint = 0x07,
     channelPrefix = 0x20,
-    endOfTrack = 0x2F, // MUST BE AT END OF EVERY TRACK, //important
+    endOfTrack = 0x2F, //important and MUST end every track
     tempo = 0x51, //important
     smpteOffset = 0x54,
-    timeSign = 0x58, 
+    timeSign = 0x58,
     seqSpecific = 0x7F,
+    // channel messages
+    noteOff = 0x80,
+    noteOn = 0x90,
+    polyKeyPressure = 0xA0,
+    controlChange = 0xB0,
+    programChange = 0xC0,
+    channelPressure = 0xD0,
+    pitchBend = 0xE0,
+    metaEvent = 0xFF,
 };
-
 
 class MidiChunk {
 public:
@@ -394,5 +391,7 @@ void trackHeaderHandler(std::ifstream& file, MidiChunk& var_name);
 void eventOneByte(std::ifstream& file, MidiChunk& var_name);
 
 void eventTwoByte(std::ifstream& file, MidiChunk& var_name);
+
+void eventThreeByte(std::ifstream& file, MidiChunk& var_name);
 
 void metaEventHandler(std::ifstream& file, MidiChunk& var_name);

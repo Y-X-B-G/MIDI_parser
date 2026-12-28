@@ -71,50 +71,53 @@ void metaEventHandler(std::ifstream& file, MidiChunk& var_name) {
 	uint8_t eventType{ 0 };
 	readBytesIntoType(file, eventType);
 	switch (static_cast<int>(eventType)) {
-		case (static_cast<int>(metaEventTable::seqNum)):
-
+		case (static_cast<int>(channelMessage::seqNum)):
+			var_name.setMessage(channelMessage::seqNum);
 			break;
-		case (static_cast<int>(metaEventTable::text)):
-
+		case (static_cast<int>(channelMessage::text)):
+			var_name.setMessage(channelMessage::text);
 			break;
-		case (static_cast<int>(metaEventTable::copyright)):
-
+		case (static_cast<int>(channelMessage::copyright)):
+			var_name.setMessage(channelMessage::copyright);
 			break;
-		case (static_cast<int>(metaEventTable::trackName)):
-
+		case (static_cast<int>(channelMessage::trackName)):
+			var_name.setMessage(channelMessage::trackName);
 			break;
-		case (static_cast<int>(metaEventTable::instName)):
-
+		case (static_cast<int>(channelMessage::instName)):
+			var_name.setMessage(channelMessage::instName);
 			break;
-		case (static_cast<int>(metaEventTable::lyrics)):
-
+		case (static_cast<int>(channelMessage::lyrics)):
+			var_name.setMessage(channelMessage::lyrics);
 			break;
-		case (static_cast<int>(metaEventTable::marker)):
-
+		case (static_cast<int>(channelMessage::marker)):
+			var_name.setMessage(channelMessage::marker);
 			break;
-		case (static_cast<int>(metaEventTable::cuePoint)):
-
+		case (static_cast<int>(channelMessage::cuePoint)):
+			var_name.setMessage(channelMessage::cuePoint);
 			break;
-		case (static_cast<int>(metaEventTable::channelPrefix)):
-
+		case (static_cast<int>(channelMessage::channelPrefix)):
+			var_name.setMessage(channelMessage::channelPrefix);
 			break;
-		case (static_cast<int>(metaEventTable::endOfTrack)):
+		case (static_cast<int>(channelMessage::endOfTrack)):
+			var_name.setMessage(channelMessage::endOfTrack);
 			var_name.subTracks(1);
+			// remember to check that a track does indeed end with this, otherwise BAD!
 			break;
-		case (static_cast<int>(metaEventTable::tempo)):
-
+		case (static_cast<int>(channelMessage::tempo)):
+			var_name.setMessage(channelMessage::tempo);
+			eventThreeByte(file, var_name);
 			break;
-		case (static_cast<int>(metaEventTable::smpteOffset)):
-
+		case (static_cast<int>(channelMessage::smpteOffset)):
+			var_name.setMessage(channelMessage::smpteOffset);
 			break;
-		case (static_cast<int>(metaEventTable::timeSign)):
-
+		case (static_cast<int>(channelMessage::timeSign)):
+			var_name.setMessage(channelMessage::timeSign);
 			break;
-		case (static_cast<int>(metaEventTable::seqSpecific)):
-
+		case (static_cast<int>(channelMessage::seqSpecific)):
+			var_name.setMessage(channelMessage::seqSpecific);
 			break;
 	}
-	// a switch statement will likely be needed here too so we can tell it which byte reader to call
+
 }
 
 
@@ -203,4 +206,26 @@ void eventTwoByte(std::ifstream& file, MidiChunk &var_name) {
 
 	var_name.setData1(byteOne);
 	var_name.setData2(byteTwo);
+}
+
+void eventThreeByte(std::ifstream& file, MidiChunk& var_name) {
+	/*
+	@params
+		std::ifstream file - A MIDI filesteam with a tick byte ready to read
+		MidiChunk var_name -
+	*/
+	uint32_t helper{ 0 }; // store the read byte here, then pass into the appropriate setter functions
+
+	var_name.subBytes(3);
+	//file.read(reinterpret_cast<char*>(&helper), 2);
+	readBytesIntoType(file, helper);
+	std::cout << "DEBUG " << helper;
+	// TODO: FIX THIS DUMBASS CODE
+	uint8_t byteOne = static_cast<uint8_t>((helper & 0xFF0000) >> 16);
+	uint8_t byteTwo = static_cast<uint8_t>(helper & 0x00FF00 >> 8);
+	uint8_t byteThree = static_cast<uint8_t>(helper & 0x0000FF);
+
+	var_name.setData1(byteOne);
+	var_name.setData2(byteTwo);
+	var_name.setData2(byteThree);
 }

@@ -126,8 +126,9 @@ void MidiChunk::printChunkInfo() {
 	case (static_cast<int>(channelMessage::pitchBend)):
 		std::cout << ((static_cast<uint16_t>(this->data2 & 0x7F) << 7) | (static_cast<uint16_t>(this->data1 & 0x7F)));
 		break;
-	case (static_cast<int>(channelMessage::metaEvent)):
-		std::cout << "Meta event";
+	case (static_cast<int>(channelMessage::tempo)):
+		std::cout << "META EVENT Tempo: " << (static_cast<int>(this->data1)) << " " << (static_cast<int>(this->data2)) << " " << (static_cast<int>(this->data3));
+		// This print is mostly for debug, need to combine bytes when working
 		break;
 	}
 	std::cout << std::endl;
