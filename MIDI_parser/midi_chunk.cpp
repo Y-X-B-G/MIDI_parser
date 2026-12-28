@@ -127,8 +127,11 @@ void MidiChunk::printChunkInfo() {
 		std::cout << ((static_cast<uint16_t>(this->data2 & 0x7F) << 7) | (static_cast<uint16_t>(this->data1 & 0x7F)));
 		break;
 	case (static_cast<int>(channelMessage::tempo)):
-		std::cout << "META EVENT Tempo: " << (static_cast<int>(this->data1)) << " " << (static_cast<int>(this->data2)) << " " << (static_cast<int>(this->data3));
-		// This print is mostly for debug, need to combine bytes when working
+		std::cout << "META EVENT Tempo: " << 60000000 / (static_cast<int>((this->data1 << 16) | (this->data2 << 8) | this->data3)) << " BPM";
+		// bpm = 60,000,000 / tempo
+		break;
+	case (static_cast<int>(channelMessage::endOfTrack)):
+		std::cout << "META EVENT End of Track " << "[track num]"; // TODO: track number goes here.
 		break;
 	}
 	std::cout << std::endl;

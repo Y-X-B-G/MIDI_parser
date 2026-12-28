@@ -100,6 +100,7 @@ void metaEventHandler(std::ifstream& file, MidiChunk& var_name) {
 			break;
 		case (static_cast<int>(channelMessage::endOfTrack)):
 			var_name.setMessage(channelMessage::endOfTrack);
+			eventOneByte(file, var_name); // this will have to change but works as placeholder for now
 			var_name.subTracks(1);
 			// remember to check that a track does indeed end with this, otherwise BAD!
 			break;
@@ -217,15 +218,14 @@ void eventThreeByte(std::ifstream& file, MidiChunk& var_name) {
 	uint32_t helper{ 0 }; // store the read byte here, then pass into the appropriate setter functions
 
 	var_name.subBytes(3);
-	//file.read(reinterpret_cast<char*>(&helper), 2);
 	readBytesIntoType(file, helper);
-	std::cout << "DEBUG " << helper;
-	// TODO: FIX THIS DUMBASS CODE
+
+	// std::cout << "DEBUG " << helper;
 	uint8_t byteOne = static_cast<uint8_t>((helper & 0xFF0000) >> 16);
-	uint8_t byteTwo = static_cast<uint8_t>(helper & 0x00FF00 >> 8);
+	uint8_t byteTwo = static_cast<uint8_t>(helper >> 8);
 	uint8_t byteThree = static_cast<uint8_t>(helper & 0x0000FF);
 
 	var_name.setData1(byteOne);
 	var_name.setData2(byteTwo);
-	var_name.setData2(byteThree);
+	var_name.setData3(byteThree);
 }
