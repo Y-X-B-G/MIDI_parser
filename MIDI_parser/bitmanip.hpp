@@ -25,7 +25,7 @@ void readBytesIntoType(std::ifstream& file, T& buffer) {
 template <typename T, typename P>
 concept func = std::invocable<T, int>;
 
-template<typename T, func P>
+template<typename T, func<int> P>
 void readBytesIntoTypeSubBytesInChunk(std::ifstream& file, T& buffer, P chunkFunc) {
 	for (int i = 0; i < sizeof(T); i++) {
 		if (sizeof(T) > 1) {
