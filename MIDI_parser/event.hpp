@@ -113,6 +113,7 @@ private:
     {channelMessage::pitchBend, "Pitch Bend"}, {channelMessage::metaEvent, "Meta Event"} };
 };
 
+typedef void (MidiChunk::*subBytes)(int);
 
 enum class programChangeTable {
     acousticGrandPiano = 1,

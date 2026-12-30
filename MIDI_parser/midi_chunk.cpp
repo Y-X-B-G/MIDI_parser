@@ -86,6 +86,7 @@ void MidiChunk::resetChunk() {
 	this->setTicks(0);
 	this->setData1(0);
 	this->setData2(0);
+	this->setData3(0);
 	this->setChannel(0);
 
 };

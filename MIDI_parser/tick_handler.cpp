@@ -7,8 +7,10 @@ void tickHandler(std::ifstream &file, MidiChunk &chunk) {
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
 	*/
 	uint8_t currentByte{0};
+	
+
 	do {
-		readBytesIntoType(file, currentByte);
+		readBytesIntoTypeSubBytesInChunk(file, currentByte, [&chunk](int x) {chunk.subBytes(x); });
 		//file.read(reinterpret_cast<char*>(&currentByte), sizeof(currentByte));
 		chunk.subBytes(sizeof(currentByte));
 		chunk.shiftTicks();
