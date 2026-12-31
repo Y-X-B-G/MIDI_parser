@@ -8,7 +8,8 @@ void channelMsgHandler(std::ifstream &file, MidiChunk &chunk) {
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
 	*/
 	uint8_t currentByte{0};
-	readBytesIntoType(file, currentByte);
+	readBytesIntoTypeSubBytesInChunk(file, currentByte, [&chunk](int x) {chunk.subBytes(x); });
+	//readBytesIntoType(file, currentByte);
 	//file.read(reinterpret_cast<char*>(&currentByte), 1);
 
 	if (currentByte < 0x80) {
@@ -185,7 +186,9 @@ void eventOneByte(std::ifstream& file, MidiChunk& var_name) {
 	uint8_t helper; // store the read byte here, then pass into the appropriate setter functions
 
 	var_name.subBytes(1);
-	readBytesIntoType(file, helper);
+
+	readBytesIntoTypeSubBytesInChunk(file, helper, [&var_name](int x) {var_name.subBytes(x); });
+	//readBytesIntoType(file, helper);
 	//file.read(reinterpret_cast<char*>(&helper), 1);
 	var_name.setData1(helper);
 }
@@ -200,7 +203,8 @@ void eventTwoByte(std::ifstream& file, MidiChunk &var_name) {
 
 	var_name.subBytes(2);
 	//file.read(reinterpret_cast<char*>(&helper), 2);
-	readBytesIntoType(file, helper);
+	//readBytesIntoType(file, helper);
+	readBytesIntoTypeSubBytesInChunk(file, helper, [&var_name](int x) {var_name.subBytes(x); });
 
 	uint8_t byteOne = static_cast<uint8_t>((helper & 0xFF00) >> 8);
 	uint8_t byteTwo = static_cast<uint8_t>(helper & 0x00FF);
@@ -218,7 +222,8 @@ void eventThreeByte(std::ifstream& file, MidiChunk& var_name) {
 	uint32_t helper{ 0 }; // store the read byte here, then pass into the appropriate setter functions
 
 	var_name.subBytes(3);
-	readBytesIntoType(file, helper);
+	//readBytesIntoType(file, helper);
+	readBytesIntoTypeSubBytesInChunk(file, helper, [&var_name](int x) {var_name.subBytes(x); });
 
 	// std::cout << "DEBUG " << helper;
 	uint8_t byteOne = static_cast<uint8_t>((helper & 0xFF0000) >> 16);
