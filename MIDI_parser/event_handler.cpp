@@ -220,16 +220,14 @@ void eventThreeByte(std::ifstream& file, MidiChunk& var_name) {
 		std::ifstream file - A MIDI filesteam with a tick byte ready to read
 		MidiChunk var_name -
 	*/
-	uint32_t helper{ 0 }; // store the read byte here, then pass into the appropriate setter functions
 
-	//var_name.subBytes(3);
-	//readBytesIntoType(file, helper);
-	readBytesIntoTypeSubBytesInChunk(file, helper, [&var_name](int x) {var_name.subBytes(x); });
+	uint8_t byteOne{ 0 };
+	uint8_t byteTwo{ 0 };
+	uint8_t byteThree{ 0 };
 
-	// std::cout << "DEBUG " << helper;
-	uint8_t byteOne = static_cast<uint8_t>((helper & 0xFF0000) >> 16);
-	uint8_t byteTwo = static_cast<uint8_t>(helper >> 8);
-	uint8_t byteThree = static_cast<uint8_t>(helper & 0x0000FF);
+	readBytesIntoTypeSubBytesInChunk(file, byteOne, [&var_name](int x) {var_name.subBytes(x); });
+	readBytesIntoTypeSubBytesInChunk(file, byteTwo, [&var_name](int x) {var_name.subBytes(x); });
+	readBytesIntoTypeSubBytesInChunk(file, byteThree, [&var_name](int x) {var_name.subBytes(x); });
 
 	var_name.setData1(byteOne);
 	var_name.setData2(byteTwo);
