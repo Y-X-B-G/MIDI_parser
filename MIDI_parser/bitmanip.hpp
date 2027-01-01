@@ -17,7 +17,7 @@ void readBytesIntoType(std::ifstream& file, T& buffer) {
 		T newByte{0};
 		file.read(reinterpret_cast<char*>(&newByte), 1);
 		std::cout << "Currently reading: ";
-		std::cout << newByte << std::endl;
+		std::cout << std::hex << static_cast<int>(newByte) << std::endl;
 		buffer |= newByte;
 	}
 };
@@ -34,7 +34,7 @@ void readBytesIntoTypeSubBytesInChunk(std::ifstream& file, T& buffer, P chunkFun
 		T newByte{ 0 };
 		file.read(reinterpret_cast<char*>(&newByte), 1);
 		std::cout << "Currently reading: ";
-		std::cout << newByte << std::endl;
+		std::cout << std::hex << static_cast<int>(newByte) << std::endl;
 		buffer |= newByte;
 	}
 	chunkFunc(sizeof(T)); //This is so fucking jank 
