@@ -70,7 +70,7 @@ void channelMsgHandler(std::ifstream &file, MidiChunk &chunk) {
 
 void metaEventHandler(std::ifstream& file, MidiChunk& var_name) {
 	uint8_t eventType{ 0 };
-	readBytesIntoType(file, eventType);
+	readBytesIntoTypeSubBytesInChunk(file, eventType, [&var_name](int x) {var_name.subBytes(x); });
 	switch (static_cast<int>(eventType)) {
 		case (static_cast<int>(channelMessage::seqNum)):
 			var_name.setMessage(channelMessage::seqNum);
@@ -221,9 +221,13 @@ void eventThreeByte(std::ifstream& file, MidiChunk& var_name) {
 		MidiChunk var_name -
 	*/
 
+	//var_name.subBytes(3);
+	//readBytesIntoType(file, helper);
+	//readBytesIntoTypeSubBytesInChunk(file, helper, [&var_name](int x) {var_name.subBytes(x); });
 	uint8_t byteOne{ 0 };
 	uint8_t byteTwo{ 0 };
 	uint8_t byteThree{ 0 };
+
 
 	readBytesIntoTypeSubBytesInChunk(file, byteOne, [&var_name](int x) {var_name.subBytes(x); });
 	readBytesIntoTypeSubBytesInChunk(file, byteTwo, [&var_name](int x) {var_name.subBytes(x); });
