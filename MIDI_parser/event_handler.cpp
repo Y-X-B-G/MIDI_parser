@@ -151,6 +151,7 @@ void midiHeaderHandler(std::ifstream& file, MidiChunk& var_name) {
 
 	var_name.setTracks(currentBytes); // set midiChunk tracks num
 	std::cout << "Num of tracks: " << currentBytes << ", "; // prints num of tracks as integer (0-16)
+	var_name.setTracks(currentBytes);
 
 	currentBytes = 0;
 	readBytesIntoType(file, currentBytes);
