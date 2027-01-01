@@ -228,10 +228,14 @@ void eventThreeByte(std::ifstream& file, MidiChunk& var_name) {
 	uint8_t byteTwo{ 0 };
 	uint8_t byteThree{ 0 };
 
-
+	// WHY TF DOESN'T THIS WORK???
+	std::cout << "DEBUG" << std::endl;
 	readBytesIntoTypeSubBytesInChunk(file, byteOne, [&var_name](int x) {var_name.subBytes(x); });
+	std::cout << byteOne << std::endl;
 	readBytesIntoTypeSubBytesInChunk(file, byteTwo, [&var_name](int x) {var_name.subBytes(x); });
+	std::cout << byteTwo << std::endl;
 	readBytesIntoTypeSubBytesInChunk(file, byteThree, [&var_name](int x) {var_name.subBytes(x); });
+	std::cout << byteThree << std::endl;
 
 	var_name.setData1(byteOne);
 	var_name.setData2(byteTwo);
